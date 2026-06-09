@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Love Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.30.0/webfont/tabler-icons.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #fff0f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      padding: 2rem 1rem;
+    }
+
+    .bg-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -60px;
+      font-size: 18px;
+      animation: fall linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      border-radius: 28px;
+      border: 1.5px solid #F4C0D1;
+      padding: 2.5rem 2rem 2rem;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .hearts-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hrt { animation: hbeat 1.4s ease-in-out infinite; display: inline-block; }
+    .hrt:nth-child(1) { animation-delay: 0s;   color: #ED93B1; font-size: 22px; }
+    .hrt:nth-child(2) { animation-delay: 0.2s; color: #D4537E; font-size: 34px; }
+    .hrt:nth-child(3) { animation-delay: 0.4s; color: #ED93B1; font-size: 22px; }
+
+    @keyframes hbeat {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.3); }
+    }
+
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      font-weight: 600;
+      color: #D4537E;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .date-label {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #993556;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: 18px;
+      color: #D4537E;
+      opacity: 0.75;
+      margin-bottom: 2rem;
+      min-height: 28px;
+      transition: opacity 0.5s;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    .c-box {
+      border-radius: 18px;
+      padding: 1rem 0.3rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .c-box.days  { background: #FBEAF0; border: 1px solid #F4C0D1; }
+    .c-box.hours { background: #EEEDFE; border: 1px solid #CECBF6; }
+    .c-box.mins  { background: #E1F5EE; border: 1px solid #9FE1CB; }
+    .c-box.secs  { background: #FAEEDA; border: 1px solid #FAC775; }
+
+    .c-box i { font-size: 16px; margin-bottom: 6px; }
+    .c-box.days  i { color: #D4537E; }
+    .c-box.hours i { color: #7F77DD; }
+    .c-box.mins  i { color: #1D9E75; }
+    .c-box.secs  i { color: #BA7517; }
+
+    .c-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-box.days  .c-num { color: #993556; }
+    .c-box.hours .c-num { color: #534AB7; }
+    .c-box.mins  .c-num { color: #0F6E56; }
+    .c-box.secs  .c-num { color: #854F0B; }
+
+    .c-unit {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-family: sans-serif;
+    }
+
+    .c-box.days  .c-unit { color: #D4537E; }
+    .c-box.hours .c-unit { color: #7F77DD; }
+    .c-box.mins  .c-unit { color: #1D9E75; }
+    .c-box.secs  .c-unit { color: #BA7517; }
+
+    .totals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .tot {
+      border-radius: 14px;
+      padding: 0.7rem 0.3rem;
+      text-align: center;
+    }
+
+    .tot.t1 { background: #FBEAF0; border: 0.5px solid #F4C0D1; }
+    .tot.t2 { background: #EEEDFE; border: 0.5px solid #CECBF6; }
+    .tot.t3 { background: #E1F5EE; border: 0.5px solid #9FE1CB; }
+
+    .tot-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-family: sans-serif;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .t1 .tot-label { color: #993556; }
+    .t2 .tot-label { color: #534AB7; }
+    .t3 .tot-label { color: #0F6E56; }
+
+    .tot-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .t1 .tot-val { color: #72243E; }
+    .t2 .tot-val { color: #3C3489; }
+    .t3 .tot-val { color: #085041; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 1.25rem 0;
+    }
+
+    .divider-line { flex: 1; height: 1px; background: #F4C0D1; }
+
+    .now-line {
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #993556;
+      opacity: 0.7;
+      margin-bottom: 0.9rem;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FBEAF0;
+      border: 1px solid #F4C0D1;
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #993556;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #D4537E;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.3; transform: scale(0.85); }
+    }
+
+    .sparkles {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .sp { display: inline-block; animation: spin 3s linear infinite; }
+    .sp:nth-child(1) { color: #D4537E; font-size: 16px; }
+    .sp:nth-child(2) { color: #7F77DD; font-size: 16px; animation-direction: reverse; animation-duration: 2.5s; }
+    .sp:nth-child(3) { color: #1D9E75; font-size: 16px; animation-duration: 4s; }
+    .sp:nth-child(4) { color: #BA7517; font-size: 16px; animation-delay: 0.5s; }
+    .sp:nth-child(5) { color: #D4537E; font-size: 16px; animation-direction: reverse; animation-duration: 3.5s; }
+
+    @keyframes spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.25); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .title { font-size: 32px; }
+      .c-num { font-size: 28px; }
+      .counter-grid { gap: 6px; }
+      .card { padding: 2rem 1.2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-petals" id="petals"></div>
+
+  <div class="card">
+
+    <div class="hearts-row">
+      <span class="hrt"><i class="ti ti-heart"></i></span>
+      <span class="hrt"><i class="ti ti-heart"></i></span>
+      <span class="hrt"><i class="ti ti-heart"></i></span>
+    </div>
+
+    <div class="title">Our Love Story</div>
+    <div class="date-label">began on June 13, 2025</div>
+    <div class="tagline" id="tagline">Every second with you is a treasure</div>
+
+    <div class="counter-grid">
+      <div class="c-box days">
+        <i class="ti ti-calendar-heart" aria-hidden="true"></i>
+        <div class="c-num" id="d">0</div>
+        <div class="c-unit">Days</div>
+      </div>
+      <div class="c-box hours">
+        <i class="ti ti-clock" aria-hidden="true"></i>
+        <div class="c-num" id="h">00</div>
+        <div class="c-unit">Hours</div>
+      </div>
+      <div class="c-box mins">
+        <i class="ti ti-star" aria-hidden="true"></i>
+        <div class="c-num" id="m">00</div>
+        <div class="c-unit">Mins</div>
+      </div>
+      <div class="c-box secs">
+        <i class="ti ti-heart" aria-hidden="true"></i>
+        <div class="c-num" id="s">00</div>
+        <div class="c-unit">Secs</div>
+      </div>
+    </div>
+
+    <div class="totals-grid">
+      <div class="tot t1">
+        <div class="tot-label">Total hours</div>
+        <div class="tot-val" id="th">0</div>
+      </div>
+      <div class="tot t2">
+        <div class="tot-label">Total minutes</div>
+        <div class="tot-val" id="tm">0</div>
+      </div>
+      <div class="tot t3">
+        <div class="tot-label">Total seconds</div>
+        <div class="tot-val" id="ts">0</div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <i class="ti ti-heart" style="color:#D4537E;font-size:18px" aria-hidden="true"></i>
+      <i class="ti ti-heart" style="color:#ED93B1;font-size:13px" aria-hidden="true"></i>
+      <i class="ti ti-heart" style="color:#D4537E;font-size:18px" aria-hidden="true"></i>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="now-line" id="now-line">Loading...</div>
+
+    <div class="live-badge">
+      <span class="dot"></span> Live — counting every second
+    </div>
+
+    <div class="sparkles">
+      <span class="sp"><i class="ti ti-star" aria-hidden="true"></i></span>
+      <span class="sp"><i class="ti ti-heart" aria-hidden="true"></i></span>
+      <span class="sp"><i class="ti ti-star" aria-hidden="true"></i></span>
+      <span class="sp"><i class="ti ti-heart" aria-hidden="true"></i></span>
+      <span class="sp"><i class="ti ti-star" aria-hidden="true"></i></span>
+    </div>
+
+  </div>
+
+  <script>
+    var start = new Date('2025-06-13T00:00:00');
+
+    var messages = [
+      "Every second with you is a treasure",
+      "You make every moment magical",
+      "My heart beats only for you",
+      "Together is my favourite place to be",
+      "You are my forever and always",
+      "Love grows more beautiful every day",
+      "You are the best thing that happened to me"
+    ];
+    var mi = 0;
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function update() {
+      var now = new Date();
+      var diff = Math.max(0, Math.floor((now - start) / 1000));
+
+      var days = Math.floor(diff / 86400);
+      var hrs  = Math.floor((diff % 86400) / 3600);
+      var mins = Math.floor((diff % 3600) / 60);
+      var secs = diff % 60;
+
+      document.getElementById('d').textContent = days;
+      document.getElementById('h').textContent = pad(hrs);
+      document.getElementById('m').textContent = pad(mins);
+      document.getElementById('s').textContent = pad(secs);
+      document.getElementById('th').textContent = Math.floor(diff / 3600).toLocaleString();
+      document.getElementById('tm').textContent = Math.floor(diff / 60).toLocaleString();
+      document.getElementById('ts').textContent = diff.toLocaleString();
+
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var h12 = now.getHours() % 12 || 12;
+      var ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+      document.getElementById('now-line').textContent =
+        now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear() +
+        ' · ' + h12 + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds()) + ' ' + ampm;
+    }
+
+    function rotateMsg() {
+      mi = (mi + 1) % messages.length;
+      var el = document.getElementById('tagline');
+      el.style.opacity = '0';
+      setTimeout(function() {
+        el.textContent = messages[mi];
+        el.style.opacity = '1';
+      }, 400);
+    }
+
+    function createPetals() {
+      var container = document.getElementById('petals');
+      var icons = ['ti-heart', 'ti-star', 'ti-heart'];
+      var colors = ['#F4C0D1','#CECBF6','#9FE1CB','#FAC775','#ED93B1'];
+      for (var i = 0; i < 18; i++) {
+        var p = document.createElement('span');
+        p.className = 'petal ti ' + icons[i % icons.length];
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.animationDuration = (6 + Math.random() * 8) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.fontSize = (12 + Math.random() * 14) + 'px';
+        p.style.color = colors[i % colors.length];
+        container.appendChild(p);
+      }
+    }
+
+    update();
+    createPetals();
+    setInterval(update, 1000);
+    setInterval(rotateMsg, 4000);
+  </script>
+
+</body>
+</html>
